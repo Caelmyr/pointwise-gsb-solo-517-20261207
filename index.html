@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flux Rail</title><link rel="stylesheet" href="./rail.css"><script type="module" src="./src/app.mjs"></script></head>
+<body>
+<header class="site"><div class="frame head"><div><h1>Flux Rail</h1><p>Move a conducting loop and follow the current it carries out of the field.</p></div><label class="button open">Open archive<input id="open" type="file" accept="application/json,.json"></label></div></header>
+<main class="frame">
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div class="workspace">
+<section aria-labelledby="rail-title" class="panel rail"><div class="section-title"><h2 id="rail-title">Magnet rail</h2><span id="position" class="detail"></span></div>
+<div class="controls"><label>Field cassette<select id="cassette"></select></label><button type="button" id="mount">Mount cassette</button></div>
+<canvas id="map" width="352" height="160" aria-label="Loop position, signed fields and actual current"></canvas>
+<dl class="metrics"><div><dt>Position</dt><dd id="x"></dd></div><div><dt>Linked flux</dt><dd id="flux"></dd></div><div><dt>Loop current</dt><dd id="current"></dd></div><div><dt>Last resistor heat</dt><dd id="heat"></dd></div></dl>
+<div class="controls motions"><label>Rail resistance<select id="manual-r"><option>1</option><option selected>2</option><option>3</option></select></label><button type="button" id="move-1">Move 1 unit</button><button type="button" id="move-2">Move 2 units</button></div>
+<div class="buttons export"><button type="button" id="old">Download rail photo</button><button type="button" id="physical">Download field PNG</button><button type="button" id="trace">Export stroke CSV</button><button type="button" id="save-rail">Save rail archive</button></div>
+<div class="table-scroll"><table aria-label="Actual rail strokes"><thead><tr><th>Clock</th><th>Move</th><th>Flux</th><th>Mean current</th><th>Heat</th><th>Stored change</th><th>Magnetic work</th></tr></thead><tbody id="strokes"></tbody></table></div>
+</section>
+<section aria-labelledby="order-title" class="panel"><div class="section-title"><h2 id="order-title">Travel order</h2><span id="order-state" class="detail"></span></div>
+<form id="limits" class="controls limits"><label>Additional clocks<input type="number" id="clocks" min="1" max="6" step="1" required></label><label>Peak heat limit<input type="number" id="heat-limit" min="0" max="10" step="any" required></label><label>Exit current limit<input type="number" id="current-limit" min="0" max="10" step="any" required></label><button type="submit">Compare orders</button></form>
+<p id="order-note" class="caption"></p><div id="routes" class="routes"></div>
+<div class="buttons"><button type="button" id="advance" class="primary">Run next stroke</button><button type="button" id="make-seal">Seal completed run</button><button type="button" id="save-seal">Export seal</button></div><p id="seal-id" class="caption"></p>
+</section>
+</div>
+<section aria-labelledby="dock-title" class="panel receiver"><div class="section-title"><h2 id="dock-title">Discharge dock</h2><span id="dock-state" class="detail"></span></div>
+<div class="controls"><label>Independent load<select id="dock"></select></label><button type="button" id="mount-dock">Mount same seal</button><button type="button" id="measure" class="primary">Read next clock</button></div>
+<p id="dock-note" class="caption"></p>
+<div class="table-scroll"><table aria-label="Actual dock clocks"><thead><tr><th>Clock</th><th>Before</th><th>Mean</th><th>After</th><th>Band result</th></tr></thead><tbody id="readings"></tbody></table></div>
+<div class="buttons export"><button type="button" id="save-receipt">Save dock archive</button><button type="button" id="receipt-csv">Export dock CSV</button></div>
+</section>
+</main></body></html>
