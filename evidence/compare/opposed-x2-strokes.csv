@@ -1,0 +1,4 @@
+batch,field,clock,from,to,move,resistance,flux,emf,current_before,current_mean,current_after,resistor_heat,stored_energy_change,magnetic_work
+6f9745a6-1f97-457a-ae58-1e3621526e19,opposed,1,-2,-1,1,2,1,-1,0,-0.2,-0.4,0.08,0.12,0.2
+6f9745a6-1f97-457a-ae58-1e3621526e19,opposed,2,-1,1,2,2,1,0,-0.4,-0.24,-0.08,0.1152,-0.1152,0
+6f9745a6-1f97-457a-ae58-1e3621526e19,opposed,3,1,2,1,2,-1,2,-0.08,0.352,0.784,0.247808,0.456192,0.704

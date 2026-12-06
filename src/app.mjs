@@ -1,7 +1,7 @@
 import {docks,field,fields,rail} from './stock.mjs';
 import {flux} from './loop.mjs';
 import {adopt,advanceManual,advanceOrder,completed,currentPosition,evaluate,readyForOrder,setLimits,start,terminalCurrent} from './order.mjs';
-import {judgment,measure,mount} from './receiver.mjs';
+import {judgment,measure,mount,nextAllowed} from './receiver.mjs';
 import {pack,seal,unpack} from './archive.mjs';
 import {art,dockCSV,image,railCSV} from './evidence.mjs';
 
@@ -70,7 +70,7 @@ function renderOrder(){
 }
 function renderDock(){
   set('mount-dock',source?.run.choice.id==='R1-222');
-  set('measure',Boolean(receipt)&&receipt.readings.length<2);
+  set('measure',nextAllowed(receipt));
   set('save-receipt',Boolean(receipt));set('receipt-csv',Boolean(receipt));
   const evaluated=receipt?judgment(receipt):null;
   text('dock-state',evaluated?.verdict??'No source mounted');

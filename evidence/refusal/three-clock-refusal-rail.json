@@ -1,0 +1,1 @@
+{"version":1,"kind":"rail","data":{"key":"opposed","id":"ba5e496f-6ed8-47f8-952a-610658352b02","limits":{"clocks":3,"heat":0.34,"current":0.35},"rows":[{"from":-2,"to":-1,"move":1,"resistance":2,"flux":1,"emf":-1,"before":0,"after":-0.4,"mean":-0.2,"heat":0.08000000000000002,"stored":0.12000000000000002,"work":0.2}],"choice":null},"checksum":"F2DFB77F"}

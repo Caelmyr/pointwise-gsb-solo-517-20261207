@@ -1,0 +1,49 @@
+INDEPENDENT PHYSICS RE-DERIVATION
+
+/workspace/evidence/fast/fast-strokes.csv (opposed, R=1)
+  clock 1: -2->-1 I 0.000000000->-0.400000000 mean -0.200000000 heat 0.080000000 dStored 0.120000000 work 0.200000000 | L dI + R mean + dF = 0.000 | OK
+  clock 2: -1->1 I -0.400000000->-0.200000000 mean -0.300000000 heat 0.090000000 dStored -0.090000000 work 0.000000000 | L dI + R mean + dF = -0.000 | OK
+  clock 3: 1->3 I -0.200000000->1.400000000 mean 0.600000000 heat 0.360000000 dStored 1.440000000 work 1.800000000 | L dI + R mean + dF = 0.000 | OK
+  clock 4: 3->5 I 1.400000000->-0.300000000 mean 0.550000000 heat 0.302500000 dStored -1.402500000 work -1.100000000 | L dI + R mean + dF = -0.000 | OK
+  peak heat 0.360000000  exit current -0.300000000  end x=5  PASS
+
+/workspace/evidence/low/low-strokes.csv (opposed, R=3)
+  clock 1: -2->-1 I 0.000000000->-0.400000000 mean -0.200000000 heat 0.080000000 dStored 0.120000000 work 0.200000000 | L dI + R mean + dF = 0.000 | OK
+  clock 2: -1->1 I -0.400000000->0.000000000 mean -0.200000000 heat 0.120000000 dStored -0.120000000 work 0.000000000 | L dI + R mean + dF = 0.000 | OK
+  clock 3: 1->2 I 0.000000000->0.666666667 mean 0.333333333 heat 0.333333333 dStored 0.333333333 work 0.666666667 | L dI + R mean + dF = 0.000 | OK
+  clock 4: 2->4 I 0.666666667->0.000000000 mean 0.333333333 heat 0.333333333 dStored -0.333333333 work 0.000000000 | L dI + R mean + dF = 0.000 | OK
+  clock 5: 4->5 I 0.000000000->-0.333333333 mean -0.166666667 heat 0.083333333 dStored 0.083333333 work 0.166666667 | L dI + R mean + dF = 0.000 | OK
+  peak heat 0.333333333  exit current -0.333333333  end x=5  PASS
+
+/workspace/evidence/compare/opposed-x2-strokes.csv (opposed, R=2)
+  clock 1: -2->-1 I 0.000000000->-0.400000000 mean -0.200000000 heat 0.080000000 dStored 0.120000000 work 0.200000000 | L dI + R mean + dF = 0.000 | OK
+  clock 2: -1->1 I -0.400000000->-0.080000000 mean -0.240000000 heat 0.115200000 dStored -0.115200000 work 0.000000000 | L dI + R mean + dF = -0.000 | OK
+  clock 3: 1->2 I -0.080000000->0.784000000 mean 0.352000000 heat 0.247808000 dStored 0.456192000 work 0.704000000 | L dI + R mean + dF = 0.000 | OK
+  peak heat 0.247808000  exit current 0.784000000  end x=2  PASS
+
+/workspace/evidence/compare/aligned-x2-strokes.csv (aligned, R=2)
+  clock 1: -2->-1 I 0.000000000->-0.400000000 mean -0.200000000 heat 0.080000000 dStored 0.120000000 work 0.200000000 | L dI + R mean + dF = 0.000 | OK
+  clock 2: -1->1 I -0.400000000->-0.080000000 mean -0.240000000 heat 0.115200000 dStored -0.115200000 work 0.000000000 | L dI + R mean + dF = -0.000 | OK
+  clock 3: 1->2 I -0.080000000->-0.016000000 mean -0.048000000 heat 0.004608000 dStored -0.004608000 work 0.000000000 | L dI + R mean + dF = 0.000 | OK
+  peak heat 0.115200000  exit current -0.016000000  end x=2  PASS
+
+/workspace/evidence/refusal/three-clock-refusal.csv (opposed, R=2)
+  clock 1: -2->-1 I 0.000000000->-0.400000000 mean -0.200000000 heat 0.080000000 dStored 0.120000000 work 0.200000000 | L dI + R mean + dF = 0.000 | OK
+  peak heat 0.080000000  exit current -0.400000000  end x=-1  PASS
+
+/workspace/evidence/docks/slow-readings.csv (R=1, sealed -0.300000000)
+  clock 1: I -0.300000000->-0.150000000 mean -0.225000000 |mean| 0.225000000 band inside recorded 1 | OK
+  clock 2: I -0.150000000->-0.075000000 mean -0.112500000 |mean| 0.112500000 band inside recorded 1 | OK
+
+/workspace/evidence/docks/fast-readings.csv (R=2, sealed -0.300000000)
+  clock 1: I -0.300000000->-0.060000000 mean -0.180000000 |mean| 0.180000000 band inside recorded 1 | OK
+  clock 2: I -0.060000000->-0.012000000 mean -0.036000000 |mean| 0.036000000 band outside recorded 0 | OK
+
+/workspace/evidence/docks/cover-readings.csv (R=1, sealed -0.300000000)
+  clock 1: I -0.300000000->-0.150000000 mean -0.225000000 |mean| 0.225000000 band inside recorded 1 | OK
+  clock 2: covered, no actual reading (row stays empty)
+
+comparison: same geometry and first stroke, different right field
+  opposed at x=2 flux -1, aligned at x=2 flux 1
+
+VERDICT rails PASS docks PASS

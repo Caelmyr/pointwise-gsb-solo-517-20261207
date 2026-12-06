@@ -7,6 +7,11 @@ export function mount(seal,dock){
   return {seal,dock,readings:[]};
 }
 
+export function nextAllowed(state){
+  if(!state||state.readings.length>=2) return false;
+  return !(docks[state.dock].covered&&state.readings.length===1);
+}
+
 export function measure(state){
   const rig=docks[state.dock];
   const count=state.readings.length;

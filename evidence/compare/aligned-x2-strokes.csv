@@ -1,0 +1,4 @@
+batch,field,clock,from,to,move,resistance,flux,emf,current_before,current_mean,current_after,resistor_heat,stored_energy_change,magnetic_work
+1ab9e8b2-2e00-4794-8bb5-3591d223db1f,aligned,1,-2,-1,1,2,1,-1,0,-0.2,-0.4,0.08,0.12,0.2
+1ab9e8b2-2e00-4794-8bb5-3591d223db1f,aligned,2,-1,1,2,2,1,0,-0.4,-0.24,-0.08,0.1152,-0.1152,0
+1ab9e8b2-2e00-4794-8bb5-3591d223db1f,aligned,3,1,2,1,2,1,0,-0.08,-0.048,-0.016,0.004608,-0.004608,0

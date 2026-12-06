@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {defaultLimits,dockBand,docks,field,rail,resistances} from '../src/stock.mjs';
 import {flux,stroke} from '../src/loop.mjs';
 import {adopt,advanceManual,advanceOrder,completed,currentPosition,evaluate,setLimits,start,terminalCurrent} from '../src/order.mjs';
-import {judgment,measure,mount} from '../src/receiver.mjs';
+import {judgment,measure,mount,nextAllowed} from '../src/receiver.mjs';
 import {pack,seal,unpack} from '../src/archive.mjs';
 import {art,dockCSV,image,railCSV} from '../src/evidence.mjs';
 
@@ -75,6 +75,11 @@ test('receiver: same physical source slow passes and fast fails the second clock
 });
 test('receiver: covered second clock remains genuinely unread',()=>{
   const receipt=received('cover');assert.throws(()=>measure(receipt),/covered/);assert.equal(receipt.readings.length,1);assert.equal(judgment(receipt).verdict,'Pending');
+  assert.deepEqual([nextAllowed(mount(seal(full()),'cover')),nextAllowed(receipt)],[true,false]);
+});
+test('receiver: dock button is live only while a real clock can be read',()=>{
+  assert.equal(nextAllowed(null),false);assert.equal(nextAllowed(measure(measure(mount(seal(full()),'fast')))),false);
+  assert.equal(nextAllowed(measure(mount(seal(full()),'fast'))),true);
 });
 test('receiver: local current starts from the sealed real state',()=>{
   const receipt=received('slow');eq(receipt.readings[0].before,-.3);eq(receipt.readings[0].mean,-.225);assert.equal(receipt.readings[0].flux,0);
